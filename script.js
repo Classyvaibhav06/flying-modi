@@ -42,7 +42,7 @@ let bgMusic = new Audio("./media/cid-le-mdc.mp3");
 let hitTopSound = new Audio("./media/tmp8ljn9e7h.mp3");
 let hitBottomSound = new Audio("./media/mamta.mp3");
 let passSound = new Audio("./media/cid-acp-behn-choo.mp3");
-let jump = new Audio("./media/1-108.mp3")
+let jump = new Audio("./media/yooooooooooooooooooooooooo_4_objp8XX.mp3")
 
 // 🖼️ hit images
 let scoreicon = new Image();
@@ -61,10 +61,8 @@ window.onload = function () {
   modi_img = new Image();
   modi_img.src = "./media/bird1.png";
 
-  toppipeimg = new Image();
-  toppipeimg.src = "https://th.bing.com/th/id/OIP.AYgp2lMVKQY7I8YQ_Ksh6QHaNH?w=115&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3";
-  bottompipeimg = new Image();
-  bottompipeimg.src = "https://www.bing.com/th/id/OIP.0zwIYeR8sWjeU1t3BVj41QHaJQ?w=179&h=211&c=8&rs=1&qlt=90&o=6&dpr=1.3&pid=3.1&rm=2";
+  toppipeimg = drawpipe(true);
+  bottompipeimg = drawpipe(false);
 
   document.addEventListener("click", startMusic, { once: true });
   document.addEventListener("keydown", startMusic, { once: true });
@@ -228,4 +226,26 @@ function restartGame() {
   hitBottomSound.pause();
   hitTopSound.currentTime = 0;
   hitBottomSound.currentTime = 0;
+}
+
+// Draws a pipe in code, so the game doesn't depend on pictures from other sites.
+function drawpipe(istop) {
+  const pipe = document.createElement("canvas");
+  pipe.width = pipewidth;
+  pipe.height = pipeheight;
+  const c = pipe.getContext("2d");
+  const lip = 28;
+  const lipY = istop ? pipeheight - lip : 0;
+  const shade = c.createLinearGradient(0, 0, pipewidth, 0);
+  shade.addColorStop(0, "#3f8f2b");
+  shade.addColorStop(0.3, "#a6e26a");
+  shade.addColorStop(1, "#2f6f20");
+  c.fillStyle = shade;
+  c.strokeStyle = "#1f4a16";
+  c.lineWidth = 3;
+  c.fillRect(6, 0, pipewidth - 12, pipeheight);
+  c.strokeRect(6, -3, pipewidth - 12, pipeheight + 6);
+  c.fillRect(1.5, lipY + 1.5, pipewidth - 3, lip - 3);
+  c.strokeRect(1.5, lipY + 1.5, pipewidth - 3, lip - 3);
+  return pipe;
 }
